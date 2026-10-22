@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -80,12 +80,20 @@
         <canvas id="particle-canvas" aria-hidden="true"></canvas>
         <div class="hero-layout-grid">
           <div class="hero-text-content">
+            <span class="greet-text prox-word">HI,</span>
             <h1 class="hero-heading">
+<<<<<<< HEAD
               <span class="greet-text prox-word">Hi,</span><br>
               <span class="intro-text"><span class="prox-word">I'm</span> <span class="highlight-blue" id="hero-name">GURUPRASATH A M</span></span><br>
               <!-- Typing effect container -->
               <span class="study-text" id="hero-study"></span><span class="typing-cursor" aria-hidden="true">|</span>
+=======
+              <span class="intro-text"><span class="prox-word">I'm</span> <span class="highlight-blue" id="hero-name">GURUPRASATH A M</span></span>
+>>>>>>> 581ca04 (Update portfolio website)
             </h1>
+            <p class="hero-subtitle-line">
+              <span class="study-text" id="hero-study"></span><span class="typing-cursor" aria-hidden="true">|</span>
+            </p>
             <div class="hero-cta-wrapper">
               <a href="#contact" class="btn btn-primary cta-connect-btn magnetic-element" id="cta-connect">
                 Let's Connect <span class="btn-arrow">&rarr;</span>
@@ -215,31 +223,55 @@
         <div class="journey-timeline" id="journey-timeline"></div>
       </section>
 
-      <!-- Certificates Section -->
+      <!-- Certificates Section (Interactive Carousel Panel) -->
       <section id="certificates" class="section-container reveal-on-scroll">
         <div class="section-header">
-          <span class="section-pretitle">Learning & recognition</span>
+          <span class="section-pretitle">Learning &amp; Recognition</span>
           <h2 class="section-title">Certificates</h2>
           <div class="title-underline"></div>
-          <p class="section-description">Courses, technical learning, participation, and achievements in one place.</p>
+          <p class="section-description">Courses, technical learning, participation, and achievements showcased in an interactive panel.</p>
         </div>
+
         <div class="gallery-toolbar">
           <input id="certificate-search" type="search" placeholder="Search certificates..." aria-label="Search certificates">
           <select id="certificate-filter" aria-label="Filter certificates">
-            <option value="all">All certificates</option>
+            <option value="all">All Categories</option>
             <option value="Technical">Technical</option>
             <option value="Achievement">Achievements</option>
             <option value="Participation">Participation</option>
             <option value="Learning">Learning</option>
           </select>
         </div>
-        <div class="certificate-grid" id="certificate-grid"></div>
+
+        <div class="quote-carousel cert-panel-carousel glass-panel" aria-roledescription="carousel" aria-label="Certificates showcase">
+          <div class="cert-stage" id="cert-stage" aria-live="polite">
+            <div class="cert-top-meta">
+              <span class="quote-language" id="cert-category-badge">Category</span>
+              <span class="cert-counter-badge" id="cert-counter">1 / 24</span>
+            </div>
+            <div class="cert-preview-box" id="cert-preview-trigger" role="button" tabindex="0" aria-label="Click to view full certificate">
+              <img id="cert-panel-image" src="" alt="Certificate Preview" loading="lazy">
+            </div>
+            <h3 class="cert-panel-title" id="cert-panel-title">Certificate Title</h3>
+            <p class="cert-panel-desc" id="cert-panel-desc">Certificate description goes here.</p>
+          </div>
+
+          <div class="quote-carousel-controls">
+            <button id="cert-previous" class="quote-nav-button" type="button" aria-label="Previous certificate">&larr;</button>
+            <div id="cert-indicators" class="quote-indicators" aria-label="Certificate selection"></div>
+            <button id="cert-next" class="quote-nav-button" type="button" aria-label="Next certificate">&rarr;</button>
+          </div>
+        </div>
       </section>
 
+<<<<<<< HEAD
       <!-- Photo Gallery Section -->
+=======
+      <!-- Photo Gallery Section (Auto-loading all Event Photos) -->
+>>>>>>> 581ca04 (Update portfolio website)
       <section id="gallery" class="section-container reveal-on-scroll">
         <div class="section-header">
-          <span class="section-pretitle">Moments, Activities & Memories</span>
+          <span class="section-pretitle">Moments, Activities &amp; Memories</span>
           <h2 class="section-title">Photo Gallery</h2>
           <div class="title-underline"></div>
           <p class="section-description">Hackathons, project prototypes, college events, workshops, and memorable moments.</p>
