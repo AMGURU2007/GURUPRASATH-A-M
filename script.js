@@ -2,10 +2,6 @@
 
 const portfolioConfig = {
   name: "GURUPRASATH A M",
-<<<<<<< HEAD
-  // Study titles that will loop with the running typing animation
-=======
->>>>>>> 581ca04 (Update portfolio website)
   studyTitles: [
     "Computer Science Student | Exploring AI & Data Science to Build Intelligent Solutions.",
     "Aspiring Software Developer & Machine Learning Enthusiast.",
@@ -48,7 +44,6 @@ const portfolioConfig = {
     { title: "Intelligent Systems Integration", description: "An automated workflow pipeline analyzing system metrics locally to optimize software load distributions.", image: "images/projects/project-1.jpg", technologies: ["Python", "Machine Learning", "Automation"], github: "https://github.com/AMGURU2007", demo: "" },
     { title: "Interactive Client Portal", description: "A fast, modular web application dashboard written in vanilla JS focusing on minimal loading speeds and high accessibility.", image: "images/projects/project-2.jpg", technologies: ["JavaScript", "HTML5", "CSS3", "Git"], github: "https://github.com/AMGURU2007", demo: "" }
   ],
-  // Simplified Photo Gallery list (Automatically displays filename as clean title)
   galleryPhotos: [
     "20260130_23305PMByGPSMapCamera.jpg",
     "IMG-20241228-WA0012.jpg",
@@ -61,7 +56,6 @@ const portfolioConfig = {
   ]
 };
 
-// Detailed descriptions for each certificate in the Certificate Panel
 const certificateDescriptions = {
   "AI Healthcare Hackathon Certificate": "Participated in building AI-driven healthcare diagnostic and patient support solutions during an intensive hackathon.",
   "Achievement Certificate": "Recognized for outstanding academic and technical excellence across departmental initiatives.",
@@ -105,11 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   $('hero-name').textContent = portfolioConfig.name;
   initTypingEffect();
-<<<<<<< HEAD
-  
-=======
 
->>>>>>> 581ca04 (Update portfolio website)
   $('profile-img').src = portfolioConfig.heroPhotos[0];$('footer-name-strong').textContent = portfolioConfig.name;
   $('footer-year').textContent = new Date().getFullYear();$('about-intro-text').textContent = portfolioConfig.about.intro;
   $('about-education-text').textContent = portfolioConfig.about.education;
@@ -153,11 +143,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initQuoteCarousel();
 });
 
-<<<<<<< HEAD
-/* Running text / Typing effect for hero study title */
-=======
-/* Smooth Running Typing Text Under Name */
->>>>>>> 581ca04 (Update portfolio website)
 function initTypingEffect() {
   const el = $('hero-study');
   if (!el) return;
@@ -166,50 +151,25 @@ function initTypingEffect() {
 
   function type() {
     const current = titles[titleIdx];
-<<<<<<< HEAD
-    if (isDeleting) {
-      el.textContent = current.substring(0, charIdx - 1);
-      charIdx--;
-    } else {
-      el.textContent = current.substring(0, charIdx + 1);
-      charIdx++;
-    }
-
-    let speed = isDeleting ? 35 : 70;
-    if (!isDeleting && charIdx === current.length) {
-      speed = 2200; // Pause at full sentence
-=======
     el.textContent = current.substring(0, isDeleting ? charIdx - 1 : charIdx + 1);
     charIdx += isDeleting ? -1 : 1;
 
     let speed = isDeleting ? 28 : 55;
     if (!isDeleting && charIdx === current.length) {
       speed = 2200;
->>>>>>> 581ca04 (Update portfolio website)
       isDeleting = true;
     } else if (isDeleting && charIdx === 0) {
       isDeleting = false;
       titleIdx = (titleIdx + 1) % titles.length;
-<<<<<<< HEAD
-      speed = 400;
-=======
       speed = 350;
->>>>>>> 581ca04 (Update portfolio website)
     }
     setTimeout(type, speed);
   }
   type();
 }
 
-<<<<<<< HEAD
-/* Split titles and descriptions into interactive words */
-function initAllTextColorSplitting() {
-  const targets = document.querySelectorAll('#hero-name, .section-pretitle, .section-title, .about-intro-heading, .about-card h3, .vision-mission-card h3, .skills-category-title, .project-card-title, .journey-card h3, .contact-title, .about-left-text p, .about-card p, .vision-mission-card p, .project-card-desc, .journey-card p, .contact-description');
-=======
-/* Split ONLY Headings & Titles (Keeps body paragraphs crystal-clear and normal) */
 function initHeadingColorSplitting() {
   const targets = document.querySelectorAll('#hero-name, .section-pretitle, .section-title, .about-intro-heading, .about-card h3, .vision-mission-card h3, .skills-category-title, .project-card-title, .journey-card h3, .contact-title');
->>>>>>> 581ca04 (Update portfolio website)
   let colorCounter = 0;
   targets.forEach(el => {
     const words = el.textContent.trim().split(/\s+/);
@@ -220,7 +180,6 @@ function initHeadingColorSplitting() {
   });
 }
 
-/* Multi-Photo Hero Rotation */
 function initHeroPhotoSwitcher() {
   const img = $('profile-img'), photos = portfolioConfig.heroPhotos;
   if (!img || !photos || photos.length <= 1) return;
@@ -236,11 +195,6 @@ function initHeroPhotoSwitcher() {
   }, 5500);
 }
 
-<<<<<<< HEAD
-/* Fast Inspired Words Carousel */
-=======
-/* Inspired Words Carousel */
->>>>>>> 581ca04 (Update portfolio website)
 function initQuoteCarousel() {
   const stage = $('quote-stage'), lang =$('quote-language'), text = $('quote-text'), auth =$('quote-author'), ctx = $('quote-context'), inds =$('quote-indicators'), quotes = portfolioConfig.quotes;
   if (!stage || !quotes.length) return;
@@ -281,15 +235,10 @@ function initQuoteCarousel() {
   setContent(0, false); runCycle();
 }
 
-<<<<<<< HEAD
-/* Staggered Scroll Animations */
-=======
-/* Journey, Certificate Carousel Panel & Updated Event Photo Gallery */
 function initPortfolioAdditions() {
   const data = window.PORTFOLIO_CONTENT || { journey: [], certificates: [], events: [] };
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  // 1. Journey Roadmap
   const journey = $('journey-timeline');
   if (journey && data.journey?.length) {
     journey.innerHTML = data.journey.map((x, idx) => `
@@ -305,7 +254,6 @@ function initPortfolioAdditions() {
       </article>`).join('');
   }
 
-  // 2. Certificates Interactive Panel (Like Inspired Words)
   const certStage = $('cert-stage'), certBadge = $('cert-category-badge'), certCounter =$('cert-counter');
   const certImg = $('cert-panel-image'), certTitle = $('cert-panel-title'), certDesc =$('cert-panel-desc');
   const certInds = $('cert-indicators'), search = $('certificate-search'), filter =$('certificate-filter');
@@ -394,7 +342,6 @@ function initPortfolioAdditions() {
   filter?.addEventListener('change', applyCertFilter);
   applyCertFilter();
 
-  // 3. Updated Event & Activity Photo Gallery (Auto-loading filenames)
   const eventGrid = $('event-gallery-grid');
   if (eventGrid) {
     const rawList = [...(portfolioConfig.galleryPhotos || []), ...(data.events || [])];
@@ -421,7 +368,6 @@ function initPortfolioAdditions() {
     }).join('');
   }
 
-  // Lightbox Viewer
   let modal = $('portfolio-lightbox');
   if (!modal) {
     modal = document.createElement('div');
@@ -443,8 +389,6 @@ function initPortfolioAdditions() {
   document.addEventListener('keydown', e => e.key === 'Escape' && close());
 }
 
-/* Scroll Animations */
->>>>>>> 581ca04 (Update portfolio website)
 function initScrollAnimations() {
   const sections = document.querySelectorAll('section'), navLinks = document.querySelectorAll('.nav-link');
   document.querySelectorAll('.about-card, .vision-mission-card, .journey-item, .event-photo-card').forEach((el, i) => {
@@ -468,7 +412,6 @@ function initScrollAnimations() {
   sections.forEach(s => navObs.observe(s));
 }
 
-/* Cursor & Touch Effects */
 function initAllDeviceCursorAndTextFX() {
   const dot = $('cursor-dot'), follower =$('cursor-follower');
   let px = -999, py = -999, fx = 0, fy = 0, pointerActive = false, hue = 220;
@@ -517,7 +460,6 @@ function initAllDeviceCursorAndTextFX() {
   animate();
 }
 
-/* Mobile Nav & Back To Top */
 function initMobileNavAndBackToTop() {
   const toggleBtn = document.querySelector('.mobile-toggle'), menu = $('mobile-menu'), header = document.querySelector('.navbar-header'), btt =$('back-to-top');
   const toggle = () => {
@@ -535,7 +477,6 @@ function initMobileNavAndBackToTop() {
   btt?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
 
-/* Particle System */
 function initParticleSystem() {
   const canvas = $('particle-canvas'), hero = canvas?.closest('.hero-section');
   if (!canvas || !hero) return;
@@ -551,60 +492,4 @@ function initParticleSystem() {
     });
     requestAnimationFrame(draw);
   })();
-<<<<<<< HEAD
 }
-
-/* Journey, Certificates & Photo Gallery Loaders */
-function initPortfolioAdditions() {
-  const data = window.PORTFOLIO_CONTENT || { journey: [], certificates: [], events: [] };
-  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const journey = $('journey-timeline'), certGrid = $('certificate-grid'), search =$('certificate-search'), filter = $('certificate-filter'), eventGrid =$('event-gallery-grid');
-
-  if (journey) {
-    journey.innerHTML = data.journey.map((x, idx) => `
-      <article class="journey-item scroll-item">
-        <div class="journey-top-bar">
-          <span class="journey-year">${esc(x.year)}</span>
-          <span class="journey-step-num">STEP 0${idx + 1}</span>
-        </div>
-        <div class="journey-card">
-          ${x.image ? `<img loading="lazy" src="${esc(x.image)}" alt="${esc(x.title)}" onerror="this.style.display='none'">` : ''}
-          <div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>
-        </div>
-      </article>`).join('');
-  }
-
-  const renderCerts = () => {
-    if (!certGrid) return;
-    const q = (search?.value || '').toLowerCase().trim(), cat = filter?.value || 'all';
-    const items = data.certificates.filter(c => (cat === 'all' || c.category === cat) && (`${c.title} ${c.category}`).toLowerCase().includes(q));
-    certGrid.innerHTML = items.length ? items.map(c => `<button class="certificate-card scroll-item visible" type="button" data-lightbox="${esc(c.image)}" data-caption="${esc(c.title)}"><img loading="lazy" src="${esc(c.image)}" alt="${esc(c.title)}"><span class="certificate-card-copy"><strong class="prox-word">${esc(c.title)}</strong><small>${esc(c.category)}</small></span></button>`).join('') : '<p class="empty-gallery">No certificates match your search.</p>';
-  };
-  search?.addEventListener('input', renderCerts); filter?.addEventListener('change', renderCerts); renderCerts();
-
-  const allPhotos = [...portfolioConfig.photos, ...(data.events || [])];
-  if (eventGrid) {
-    eventGrid.innerHTML = allPhotos.map((e, i) => `
-      <button class="event-photo-card scroll-item" type="button" data-lightbox="${esc(e.image)}" data-caption="${esc(e.title)}">
-        <img loading="lazy" src="${esc(e.image)}" alt="${esc(e.title)}">
-        <span><strong class="prox-word" data-c="${i % 4}">${esc(e.title)}</strong> <small>${esc(e.year || '')}</small></span>
-      </button>`).join('');
-  }
-
-  let modal = $('portfolio-lightbox');
-  if (!modal) {
-    modal = document.createElement('div'); modal.id = 'portfolio-lightbox'; modal.className = 'portfolio-lightbox';
-    modal.innerHTML = '<button class="lightbox-close" aria-label="Close">×</button><img alt=""><p></p>';
-    document.body.appendChild(modal);
-  }
-  const close = () => { modal.classList.remove('open'); modal.querySelector('img').src = ''; };
-  document.addEventListener('click', e => {
-    const b = e.target.closest('[data-lightbox]');
-    if (b) { modal.querySelector('img').src = b.dataset.lightbox; modal.querySelector('p').textContent = b.dataset.caption || ''; modal.classList.add('open'); }
-    if (e.target === modal || e.target.closest('.lightbox-close')) close();
-  });
-  document.addEventListener('keydown', e => e.key === 'Escape' && close());
-}
-=======
-}
->>>>>>> 581ca04 (Update portfolio website)
