@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex, noai, noimageai">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, noimageindex">
   <title>GURUPRASATH A M | AI, Data Science & Software Developer Portfolio</title>
   <meta name="description" content="Professional portfolio of Guruprasath, a B.Sc Computer Science student specializing in Artificial Intelligence, Data Science, Web Development, and IoT solutions.">
   <meta name="keywords" content="Guruprasath, Developer Portfolio, AI Developer, Data Science Student, IoT, Web Development, Python, JavaScript, Machine Learning, ESP32">
@@ -15,7 +16,7 @@
   <meta property="og:description" content="Explore the portfolio of Guruprasath: projects, skills, photos, and a custom interactive anti-gravity particle experience.">
   <meta property="og:image" content="images/profile-cutout.png">
   <link rel="icon" type="image/png" href="favicon/favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -43,6 +44,7 @@
         <nav class="nav-menu" aria-label="Main Navigation">
           <a href="#home" class="nav-link active magnetic-element">Home</a>
           <a href="#about" class="nav-link magnetic-element">About</a>
+          <a href="#postgraduate" class="nav-link magnetic-element">Postgraduate</a>
           <a href="#inspired-words" class="nav-link magnetic-element">Quotes</a>
           <a href="#skills" class="nav-link magnetic-element">Skills</a>
           <a href="#projects" class="nav-link magnetic-element">Projects</a>
@@ -63,6 +65,7 @@
         <ul class="mobile-nav-list">
           <li><a href="#home" class="mobile-nav-link">Home</a></li>
           <li><a href="#about" class="mobile-nav-link">About</a></li>
+          <li><a href="#postgraduate" class="mobile-nav-link">Postgraduate</a></li>
           <li><a href="#inspired-words" class="mobile-nav-link">Inspired Words</a></li>
           <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
           <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
@@ -134,6 +137,43 @@
               <div class="card-icon" aria-hidden="true">🚀</div>
               <h3>Interests</h3>
               <p id="about-interests-text">Loading...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Postgraduate Program Section -->
+      <section id="postgraduate" class="section-container postgraduate-section reveal-on-scroll">
+        <div class="section-header">
+          <span class="section-pretitle">Specialized Qualification</span>
+          <h2 class="section-title">Postgraduate Program</h2>
+          <div class="title-underline"></div>
+        </div>
+        <div class="postgraduate-showcase-grid">
+          <div class="pg-certificate-frame glass-panel" role="button" tabindex="0" data-lightbox="images/certificate/Executive Post Graduate Certification in Data Science & Artificial Intelligence.jpg" data-caption="Executive Post Graduate Certification in Data Science & Artificial Intelligence — iHUB DivyaSampark, IIT Roorkee & Intellipaat (ID: IPTIH2610379)" aria-label="Click to view postgraduate certificate in full size">
+            <div class="pg-certificate-mat">
+              <img src="images/certificate/Executive Post Graduate Certification in Data Science & Artificial Intelligence.jpg" alt="Executive Post Graduate Certification in Data Science and Artificial Intelligence Certificate" class="pg-certificate-img">
+            </div>
+            <span class="pg-zoom-hint">Click to view full certificate</span>
+          </div>
+          <div class="pg-program-details glass-panel highlight-border-blue">
+            <span class="pg-program-badge">iHUB DivyaSampark • IIT Roorkee &amp; Intellipaat</span>
+            <h3 class="pg-program-heading">This is my postgraduate program</h3>
+            <p class="pg-program-desc">
+              I completed the <strong>Executive Post Graduate Certification in Data Science &amp; Artificial Intelligence</strong> conducted by <strong>iHUB DivyaSampark at the Indian Institute of Technology Roorkee</strong> (a joint initiative of the Department of Science &amp; Technology, Govt. of India and IIT Roorkee) in association with <strong>Intellipaat</strong>.
+            </p>
+            <p class="pg-program-desc">
+              This program strengthened my foundation across data science workflows, machine learning algorithms, statistical modeling, Python-driven analytics, and real-world artificial intelligence applications.
+            </p>
+            <div class="pg-meta-pills">
+              <span class="cred-badge">Issued: 30-Oct-2026</span>
+              <span class="cred-badge">Certificate ID: IPTIH2610379</span>
+              <span class="cred-badge">Verified: tih.iitr.ac.in</span>
+            </div>
+            <div class="pg-actions">
+              <button type="button" class="btn btn-primary pg-view-btn magnetic-element" data-lightbox="images/certificate/Executive Post Graduate Certification in Data Science & Artificial Intelligence.jpg" data-caption="Executive Post Graduate Certification in Data Science & Artificial Intelligence — iHUB DivyaSampark, IIT Roorkee & Intellipaat (ID: IPTIH2610379)">
+                View Full Certificate
+              </button>
             </div>
           </div>
         </div>
@@ -242,8 +282,8 @@
               <span class="quote-language" id="cert-category-badge">Category</span>
               <span class="cert-counter-badge" id="cert-counter">1 / 24</span>
             </div>
-            <div class="cert-preview-box" id="cert-preview-trigger" role="button" tabindex="0" aria-label="Click to view full certificate">
-              <img id="cert-panel-image" src="" alt="Certificate Preview" loading="lazy">
+            <div class="cert-cylinder-viewport" id="cert-cylinder-viewport" aria-label="3D Certificate Carousel (drag or use arrows to rotate, click active card to zoom)">
+              <div class="cert-cylinder-ring" id="cert-cylinder-ring"></div>
             </div>
             <h3 class="cert-panel-title" id="cert-panel-title">Certificate Title</h3>
             <p class="cert-panel-desc" id="cert-panel-desc">Certificate description goes here.</p>
@@ -302,7 +342,7 @@
   <div class="custom-cursor-dot" id="cursor-dot"></div>
   <div class="custom-cursor-follower" id="cursor-follower"></div>
 
-  <script src="content.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="content.js?v=6" defer></script>
+  <script src="script.js?v=6" defer></script>
 </body>
 </html>

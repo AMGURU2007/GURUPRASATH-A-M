@@ -1,12 +1,13 @@
 // Update these arrays to maintain your portfolio. Keep image paths relative to index.html.
 window.PORTFOLIO_CONTENT = {
   journey: [
-    { year: "2022", title: "The beginning", text: "Add your early interests, school milestones, and the moment you became curious about technology.", image: "images/photo-1.jpg" },
-    { year: "2024", title: "Learning by doing", text: "Add the courses, early projects, events, and skills you developed during this year.", image: "images/event-photos/IMG-20241228-WA0012.jpg" },
-    { year: "2025", title: "Building confidence", text: "Add your academic milestones, technical learning, teamwork, and achievements from this year.", image: "images/photo-2.jpg" },
-    { year: "2026", title: "Projects, innovation & leadership", text: "Add your hackathons, project work, presentations, certificates, and current goals. Replace any placeholder details with verified dates and achievements.", image: "images/event-photos/WhatsApp Image 2026-07-01 at 12.57.10 PM.jpeg" }
+    { year: "2022", title: "The beginning", text: "Add your early interests, school milestones, and the moment you became curious about technology.", image: "images/school logos/all .png" },
+    { year: "2024", title: "Learning by doing", text: "Add the courses, early projects, events, and skills you developed during this year.", image: "images/event photos/IMG-20241228-WA0012.jpg" },
+    { year: "2025", title: "Building confidence", text: "Add your academic milestones, technical learning, teamwork, and achievements from this year.", image: "images/event photos/20260130_23305PMByGPSMapCamera.jpg" },
+    { year: "2026", title: "Projects, innovation & leadership", text: "Add your hackathons, project work, presentations, certificates, and current goals. Replace any placeholder details with verified dates and achievements.", image: "images/event photos/WhatsApp Image 2026-07-01 at 12.57.10 PM.jpeg" }
   ],
   certificates: [
+  { title: "Executive Post Graduate Certification in Data Science & Artificial Intelligence", category: "Technical", image: "images/certificate/Executive Post Graduate Certification in Data Science & Artificial Intelligence.jpg" },
   { title: "AI Healthcare Hackathon Certificate", category: "Participation", image: "images/certificate/AI Healthcare Hackathon Certificate.png" },
   { title: "Achievement Certificate", category: "Achievement", image: "images/certificate/Achievement Certificate.png" },
   { title: "Advanced Java", category: "Technical", image: "images/certificate/Advanced Java.jpg" },
@@ -33,11 +34,11 @@ window.PORTFOLIO_CONTENT = {
   { title: "winers achievement in delhi", category: "Achievement", image: "images/certificate/winers achievement in delhi.png" }
   ],
   events: [
-  { title: "20260130 23305PMByGPSMapCamera", image: "images/event-photos/20260130_23305PMByGPSMapCamera.jpg", year: "2026" },
-  { title: "IMG-20241228-WA0012", image: "images/event-photos/IMG-20241228-WA0012.jpg", year: "2024" },
-  { title: "WhatsApp Image 2026-07-01 at 12.57.10 PM", image: "images/event-photos/WhatsApp Image 2026-07-01 at 12.57.10 PM.jpeg", year: "2026" },
-  { title: "WhatsApp Image 2026-07-01 at 2.49.50 PM", image: "images/event-photos/WhatsApp Image 2026-07-01 at 2.49.50 PM.jpeg", year: "2026" },
-  { title: "WhatsApp Image 2026-07-01 at 4.36.03 PM", image: "images/event-photos/WhatsApp Image 2026-07-01 at 4.36.03 PM.jpeg", year: "2026" },
-  { title: "WhatsApp Image 2026-07-07 at 2.41.10 PM", image: "images/event-photos/WhatsApp Image 2026-07-07 at 2.41.10 PM.jpeg", year: "2026" }
+  { date: "30 Jan 2026", image: "images/event photos/20260130_23305PMByGPSMapCamera.jpg", year: "2026" },
+  { date: "28 Dec 2024", image: "images/event photos/IMG-20241228-WA0012.jpg", year: "2024" },
+  { date: "01 Jul 2026", image: "images/event photos/WhatsApp Image 2026-07-01 at 12.57.10 PM.jpeg", year: "2026" },
+  { date: "01 Jul 2026", image: "images/event photos/WhatsApp Image 2026-07-01 at 2.49.50 PM.jpeg", year: "2026" },
+  { date: "01 Jul 2026", image: "images/event photos/WhatsApp Image 2026-07-01 at 4.36.03 PM.jpeg", year: "2026" },
+  { date: "07 Jul 2026", image: "images/event photos/WhatsApp Image 2026-07-07 at 2.41.10 PM.jpeg", year: "2026" }
   ]
 };
