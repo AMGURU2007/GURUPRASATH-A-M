@@ -372,7 +372,14 @@ a { color: inherit; text-decoration: none; transition: color var(--transition-fa
 .portfolio-lightbox.open { opacity: 1; visibility: visible; }
 .portfolio-lightbox img { max-width: min(92vw,1050px); max-height: 76vh; object-fit: contain; border-radius: 16px; background: #FFF; padding: 8px; box-shadow: 0 25px 60px -15px rgba(15,23,42,0.18); }
 .portfolio-lightbox p { background: #FFF; padding: 0.5rem 1.25rem; border-radius: 999px; border: 1px solid var(--border-color); font-weight: 600; color: var(--text-primary); }
-.lightbox-close { position: absolute; right: 24px; top: 20px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border-color); background: #FFF; font-size: 26px; cursor: pointer; }
+.lightbox-watermark {
+  position: fixed; inset: 0; pointer-events: none; z-index: 10000;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: clamp(1rem, 2.5vw, 1.8rem);
+  font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(15, 23, 42, 0.08); transform: rotate(-22deg); user-select: none;
+}
+.lightbox-close { position: absolute; z-index: 10001; right: 24px; top: 20px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border-color); background: #FFF; font-size: 26px; cursor: pointer; }
 
 .back-to-top-btn { position: fixed; bottom: 1.8rem; right: 1.8rem; width: 46px; height: 46px; border-radius: 14px; background: #FFF; border: 1px solid var(--border-color); color: var(--accent-blue); font-size: 1.3rem; font-weight: 800; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: var(--shadow-layered); opacity: 0; pointer-events: none; transform: translateY(10px); transition: all var(--transition-fast); z-index: 99; }
 .back-to-top-btn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
@@ -395,7 +402,19 @@ a { color: inherit; text-decoration: none; transition: color var(--transition-fa
   body.cursor-hover .custom-cursor-dot { background: #10B981; box-shadow: 0 0 12px rgba(16,185,129,0.75); }
 }
 
+body { user-select: none; -webkit-user-select: none; }
+input, textarea, select { user-select: text; -webkit-user-select: text; }
 img { -webkit-user-drag: none; user-select: none; }
+.security-privacy-shield {
+  position: fixed; inset: 0; z-index: 99999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.65rem;
+  background: rgba(248, 250, 252, 0.92); backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px);
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.15s ease;
+  text-align: center; padding: 2rem;
+}
+.security-privacy-shield.active { opacity: 1; visibility: visible; pointer-events: auto; }
+.security-privacy-shield strong { font-size: 1.25rem; color: var(--text-primary); }
+.security-privacy-shield span { font-size: 0.92rem; color: var(--text-secondary); }
 @media print { body { display: none !important; } }
 
 @media (max-width: 992px) {

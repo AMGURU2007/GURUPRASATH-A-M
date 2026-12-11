@@ -133,6 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </article>`).join('');
 
   initPortfolioAdditions();
+  initSecurityLayer();
   initHeadingColorSplitting();
   initHeroPhotoSwitcher();
   initMobileNavAndBackToTop();
@@ -517,7 +518,7 @@ function initPortfolioAdditions() {
     modal = document.createElement('div');
     modal.id = 'portfolio-lightbox';
     modal.className = 'portfolio-lightbox';
-    modal.innerHTML = '<button class="lightbox-close" aria-label="Close">×</button><img alt=""><p></p>';
+    modal.innerHTML = '<button class="lightbox-close" aria-label="Close">×</button><div class="lightbox-watermark" aria-hidden="true">GURUPRASATH A M • PROTECTED</div><img alt=""><p></p>';
     document.body.appendChild(modal);
   }
   const close = () => { modal.classList.remove('open'); modal.querySelector('img').src = ''; };
@@ -556,13 +557,69 @@ function initScrollAnimations() {
   sections.forEach(s => navObs.observe(s));
 }
 
+function initSecurityLayer() {
+  let shield = $('security-privacy-shield');
+  if (!shield) {
+    shield = document.createElement('div');
+    shield.id = 'security-privacy-shield';
+    shield.className = 'security-privacy-shield';
+    shield.setAttribute('aria-hidden', 'true');
+    shield.innerHTML = '<strong>Protected Portfolio View</strong><span>Screen capture, inspection, and unauthorized copying are restricted.</span>';
+    document.body.appendChild(shield);
+  }
+
+  let shieldTimer = null;
+  const showShield = (autoHideMs = 0) => {
+    shield.classList.add('active');
+    clearTimeout(shieldTimer);
+    if (autoHideMs > 0) {
+      shieldTimer = setTimeout(() => shield.classList.remove('active'), autoHideMs);
+    }
+  };
+  const hideShield = () => {
+    clearTimeout(shieldTimer);
+    shield.classList.remove('active');
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) showShield();
+    else hideShield();
+  });
+  window.addEventListener('blur', () => showShield());
+  window.addEventListener('focus', () => hideShield());
+
+  document.addEventListener('contextmenu', (e) => {
+    if (!e.target.closest('input, textarea, select')) e.preventDefault();
+  });
+  document.addEventListener('dragstart', (e) => {
+    if (e.target.closest('img')) e.preventDefault();
+  });
+  ['copy', 'cut'].forEach(evt => {
+    document.addEventListener(evt, (e) => {
+      if (!e.target.closest('input, textarea')) e.preventDefault();
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const k = (e.key || '').toLowerCase();
+    const mod = e.ctrlKey || e.metaKey;
+    const isPrintScreen = e.key === 'PrintScreen' || e.code === 'PrintScreen';
+    const isDevTools = e.key === 'F12' || (mod && e.shiftKey && ['i', 'j', 'c', 's'].includes(k));
+    const isSavePrintSource = mod && ['s', 'p', 'u'].includes(k);
+
+    if (isPrintScreen || isDevTools || isSavePrintSource) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (isPrintScreen && navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText('').catch(() => {});
+      }
+      showShield(1400);
+    }
+  }, true);
+}
+
 function initAllDeviceCursorAndTextFX() {
   const dot = $('cursor-dot'), follower = $('cursor-follower');
-  document.addEventListener('contextmenu', (e) => {
-    if (e.target.closest('img, .cert-cylinder-card, .event-photo-card, .pg-certificate-frame')) {
-      e.preventDefault();
-    }
-  });
 
   if (!dot || !follower || window.innerWidth <= 768 || !window.matchMedia('(pointer: fine)').matches) return;
 

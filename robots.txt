@@ -1,4 +1,4 @@
-# Authorized crawler & AI scanner opt-out directives
+# Authorized crawler, AI scraper & scanner opt-out directives
 User-agent: Googlebot
 Disallow: /
 
@@ -11,7 +11,16 @@ Disallow: /
 User-agent: GoogleOther
 Disallow: /
 
+User-agent: Google-InspectionTool
+Disallow: /
+
+User-agent: Gemini-Deep-Research
+Disallow: /
+
 User-agent: GPTBot
+Disallow: /
+
+User-agent: OAI-SearchBot
 Disallow: /
 
 User-agent: ChatGPT-User
@@ -32,5 +41,12 @@ Disallow: /
 User-agent: Bytespider
 Disallow: /
 
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
 User-agent: *
 Disallow: /
+
