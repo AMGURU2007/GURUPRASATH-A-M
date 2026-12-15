@@ -370,7 +370,7 @@ a { color: inherit; text-decoration: none; transition: color var(--transition-fa
 .footer-content { max-width: var(--max-width); margin: 0 auto; display: flex; flex-direction: column; gap: 0.6rem; }
 .copyright-line { font-size: 0.94rem; font-weight: 600; color: var(--text-secondary); }
 .credit-line { font-size: 0.8rem; color: var(--text-muted); }
-.visitor-counter { display: flex; flex-direction: column; align-items: center; gap: 7px; width: fit-content; margin: 14px auto 0; padding: 10px 18px; border: 1px solid rgba(37,99,235,0.15); border-radius: 999px; background: #FFF; }
+.visitor-counter { display: flex; flex-direction: column; align-items: center; gap: 7px; width: fit-content; margin: 14px auto 0; padding: 12px 20px; border: 1px solid rgba(37,99,235,0.15); border-radius: 20px; background: #FFF; }
 .visitor-counter-label { display: inline-flex; align-items: center; gap: 7px; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 700; }
 .visitor-counter-dot { width: 8px; height: 8px; border-radius: 50%; background: #10B981; box-shadow: 0 0 0 4px rgba(16,185,129,0.15); }
 
@@ -381,18 +381,41 @@ a { color: inherit; text-decoration: none; transition: color var(--transition-fa
 }
 .reveal-on-scroll.visible, .scroll-item.visible { opacity: 1; transform: translateY(0) scale(1); }
 
-.portfolio-lightbox { position: fixed; inset: 0; z-index: 9999; background: rgba(248,250,252,0.94); backdrop-filter: blur(20px); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; padding: 24px; opacity: 0; visibility: hidden; transition: all var(--transition-normal); }
-.portfolio-lightbox.open { opacity: 1; visibility: visible; }
-.portfolio-lightbox img { max-width: min(92vw,1050px); max-height: 76vh; object-fit: contain; border-radius: 16px; background: #FFF; padding: 8px; box-shadow: 0 25px 60px -15px rgba(15,23,42,0.18); }
-.portfolio-lightbox p { background: #FFF; padding: 0.5rem 1.25rem; border-radius: 999px; border: 1px solid var(--border-color); font-weight: 600; color: var(--text-primary); }
-.lightbox-watermark {
-  position: fixed; inset: 0; pointer-events: none; z-index: 10000;
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'JetBrains Mono', monospace; font-size: clamp(1rem, 2.5vw, 1.8rem);
-  font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase;
-  color: rgba(15, 23, 42, 0.08); transform: rotate(-22deg); user-select: none;
+.portfolio-lightbox {
+  position: fixed; inset: 0; z-index: 10060;
+  background: rgba(248,250,252,0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 14px; padding: 4.25rem 1.25rem 1.5rem; overflow-y: auto;
+  opacity: 0; visibility: hidden; transition: all var(--transition-normal);
 }
-.lightbox-close { position: absolute; z-index: 10001; right: 24px; top: 20px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border-color); background: #FFF; font-size: 26px; cursor: pointer; }
+.portfolio-lightbox.open { opacity: 1; visibility: visible; }
+.lightbox-media-wrap {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  max-width: min(92vw, 1020px); max-height: 68vh;
+  border-radius: 16px; background: #FFF; padding: 8px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 25px 60px -15px rgba(15,23,42,0.18);
+  overflow: hidden;
+}
+.portfolio-lightbox img {
+  display: block; max-width: 100%; max-height: calc(68vh - 16px);
+  width: auto; height: auto; object-fit: contain; border-radius: 10px;
+}
+.portfolio-lightbox p {
+  background: #FFF; padding: 0.85rem 1.25rem; border-radius: 16px;
+  border: 1px solid var(--border-color); font-weight: 600; font-size: 0.94rem;
+  line-height: 1.55; color: var(--text-primary); text-align: center;
+  max-width: min(92vw, 680px); width: fit-content;
+  box-shadow: var(--shadow-layered);
+}
+.lightbox-watermark {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: clamp(0.75rem, 2.2vw, 1.45rem);
+  font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; text-align: center;
+  color: rgba(15, 23, 42, 0.08); transform: rotate(-22deg); user-select: none; white-space: nowrap;
+}
+.lightbox-close { position: fixed; z-index: 10062; right: 16px; top: 16px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-color); background: #FFF; font-size: 24px; cursor: pointer; box-shadow: var(--shadow-layered); }
 
 .back-to-top-btn { position: fixed; bottom: 1.8rem; right: 1.8rem; width: 46px; height: 46px; border-radius: 14px; background: #FFF; border: 1px solid var(--border-color); color: var(--accent-blue); font-size: 1.3rem; font-weight: 800; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: var(--shadow-layered); opacity: 0; pointer-events: none; transform: translateY(10px); transition: all var(--transition-fast); z-index: 99; }
 .back-to-top-btn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
@@ -436,7 +459,7 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 @media (max-width: 992px) {
   .hero-layout-grid, .about-two-column-grid, .postgraduate-showcase-grid, .vision-mission-grid { grid-template-columns: 1fr; text-align: center; }
-  .pg-program-badge { align-self: center; white-space: normal; text-align: center; max-width: 100%; }
+  .pg-program-badge { align-self: center; white-space: normal; text-align: center; max-width: 100%; border-radius: 14px; }
   .pg-meta-pills { justify-content: center; }
   .hero-text-content { align-items: center; }
   .social-icons-wrapper { justify-content: center; }
@@ -468,5 +491,8 @@ img { -webkit-user-drag: none; user-select: none; }
   .gallery-toolbar input, .gallery-toolbar select { flex: none; width: 100%; max-width: 100%; }
   .contact-glass-card { padding: 2rem 1.25rem; }
   .contact-btn { width: 100%; max-width: 260px; }
-  .visitor-counter { max-width: 100%; padding: 8px 12px; }
+  .visitor-counter { max-width: 100%; padding: 10px 14px; }
+  .lightbox-media-wrap { max-height: 58vh; }
+  .portfolio-lightbox img { max-height: calc(58vh - 16px); }
+  .portfolio-lightbox p { font-size: 0.88rem; padding: 0.75rem 1rem; }
 }

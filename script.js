@@ -518,7 +518,7 @@ function initPortfolioAdditions() {
     modal = document.createElement('div');
     modal.id = 'portfolio-lightbox';
     modal.className = 'portfolio-lightbox';
-    modal.innerHTML = '<button class="lightbox-close" aria-label="Close">×</button><div class="lightbox-watermark" aria-hidden="true">GURUPRASATH A M • PROTECTED</div><img alt=""><p></p>';
+    modal.innerHTML = '<button class="lightbox-close" aria-label="Close">×</button><div class="lightbox-media-wrap"><img alt=""><div class="lightbox-watermark" aria-hidden="true">GURUPRASATH A M • PROTECTED</div></div><p></p>';
     document.body.appendChild(modal);
   }
   const close = () => { modal.classList.remove('open'); modal.querySelector('img').src = ''; };
