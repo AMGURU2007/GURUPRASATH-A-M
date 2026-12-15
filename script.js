@@ -290,7 +290,7 @@ function initPortfolioAdditions() {
   function updateCylinderLayout() {
     if (!certRing || !cardEls.length) return;
     const n = cardEls.length;
-    const cardW = window.innerWidth <= 600 ? 210 : 280;
+    const cardW = window.innerWidth <= 600 ? 185 : 280;
     stepDeg = n > 1 ? 360 / n : 0;
     if (n <= 1) cylRadius = 0;
     else cylRadius = Math.max(220, Math.round((cardW + 24) / (2 * Math.sin(Math.PI / n))));
@@ -665,15 +665,18 @@ function initAllDeviceCursorAndTextFX() {
 }
 
 function initMobileNavAndBackToTop() {
-  const toggleBtn = document.querySelector('.mobile-toggle'), menu = $('mobile-menu'), header = document.querySelector('.navbar-header'), btt =$('back-to-top');
-  const toggle = () => {
-    const exp = toggleBtn.getAttribute('aria-expanded') === 'true';
-    toggleBtn.setAttribute('aria-expanded', !exp);
-    menu.classList.toggle('active');
-    document.body.style.overflow = !exp ? 'hidden' : '';
+  const toggleBtn = document.querySelector('.mobile-toggle'), closeBtn = $('mobile-menu-close'), menu = $('mobile-menu'), header = document.querySelector('.navbar-header'), btt = $('back-to-top');
+  const setMenuOpen = (open) => {
+    if (!menu || !toggleBtn) return;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-hidden', String(!open));
+    menu.classList.toggle('active', open);
+    document.body.style.overflow = open ? 'hidden' : '';
   };
-  toggleBtn?.addEventListener('click', toggle);
-  document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(l => l.addEventListener('click', () => menu.classList.contains('active') && toggle()));
+  toggleBtn?.addEventListener('click', () => setMenuOpen(!menu?.classList.contains('active')));
+  closeBtn?.addEventListener('click', () => setMenuOpen(false));
+  menu?.addEventListener('click', (e) => { if (e.target === menu) setMenuOpen(false); });
+  document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(l => l.addEventListener('click', () => menu?.classList.contains('active') && setMenuOpen(false)));
   window.addEventListener('scroll', () => {
     header?.classList.toggle('scrolled', window.scrollY > 40);
     btt?.classList.toggle('visible', window.scrollY > 300);
