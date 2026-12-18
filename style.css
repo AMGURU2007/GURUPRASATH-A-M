@@ -499,10 +499,28 @@ img { -webkit-user-drag: none; user-select: none; }
 
 
 /* Contact QR Visiting Card */
+.contact-glass-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.contact-glass-card .contact-card-content {
+  flex: 1;
+}
+
 .contact-qr-wrapper {
-  margin-top: 28px;
+  flex-shrink: 0;
   display: flex;
   justify-content: center;
+}
+
+@media (max-width: 820px) {
+  .contact-glass-card {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
 .qr-card {
