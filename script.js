@@ -8,6 +8,7 @@ const portfolioConfig = {
     "IoT & Embedded Systems Designer | Building Smart Solutions."
   ],
   heroPhotos: [
+    "images/profile-cutout-hero.png",
     "images/profile-cutout.png",
     "images/profile-cutout-1.png",
     "images/profile-cutout-2.png",
