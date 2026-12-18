@@ -579,3 +579,71 @@ img { -webkit-user-drag: none; user-select: none; }
 .qr-open-link:hover {
   text-decoration: underline;
 }
+
+
+/* Scroll Progress Bar & Page Entrance Transition */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3.5px;
+  width: 0%;
+  background: linear-gradient(90deg, #2563eb 0%, #7c3aed 50%, #10b981 100%);
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.55);
+  z-index: 10070;
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+.boxed-site-container {
+  animation: pageEntrance 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageEntrance {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Enhanced 3D Scroll Transformation */
+.reveal-on-scroll, .scroll-item {
+  opacity: 0;
+  transform: perspective(900px) translateY(38px) rotateX(6deg) scale(0.95);
+  filter: blur(4px);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0s);
+  will-change: opacity, transform, filter;
+}
+
+.reveal-on-scroll.visible, .scroll-item.visible {
+  opacity: 1;
+  transform: perspective(900px) translateY(0) rotateX(0deg) scale(1);
+  filter: blur(0);
+}
+
+/* Cursor Click Ripple & Press Feedback */
+.cursor-ripple {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(37, 99, 235, 0.75);
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.22), transparent 70%);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%) scale(1);
+  animation: cursorRippleBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cursorRippleBurst {
+  to {
+    transform: translate(-50%, -50%) scale(4.8);
+    opacity: 0;
+  }
+}
+
+body.cursor-down .custom-cursor-follower {
+  border-color: #7c3aed !important;
+  background: rgba(124, 58, 237, 0.16) !important;
+}

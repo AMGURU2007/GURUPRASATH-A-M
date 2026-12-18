@@ -721,11 +721,29 @@ function initMobileNavAndBackToTop() {
   closeBtn?.addEventListener('click', () => setMenuOpen(false));
   menu?.addEventListener('click', (e) => { if (e.target === menu) setMenuOpen(false); });
   document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(l => l.addEventListener('click', () => menu?.classList.contains('active') && setMenuOpen(false)));
+  const progressBar = $('scroll-progress-bar');
   window.addEventListener('scroll', () => {
     header?.classList.toggle('scrolled', window.scrollY > 40);
     btt?.classList.toggle('visible', window.scrollY > 300);
+    if (progressBar) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      progressBar.style.width = `${pct}%`;
+    }
   }, { passive: true });
   btt?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Cursor click ripple burst & press state
+  document.addEventListener('mousedown', (e) => {
+    document.body.classList.add('cursor-down');
+    const ripple = document.createElement('span');
+    ripple.className = 'cursor-ripple';
+    ripple.style.left = `${e.clientX}px`;
+    ripple.style.top = `${e.clientY}px`;
+    document.body.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 650);
+  });
+  document.addEventListener('mouseup', () => document.body.classList.remove('cursor-down'));
 }
 
 function initParticleSystem() {
