@@ -283,10 +283,44 @@ function initPortfolioAdditions() {
   const data = window.PORTFOLIO_CONTENT || { journey: [], certificates: [], events: [] };
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  // Journey Maximize Modal (Image + Side Text on desktop, stacked on mobile)
+  const jmModal = $('journey-modal'), jmImg = $('jm-img'), jmYear = $('jm-year');
+  const jmTitle = $('jm-title'), jmText = $('jm-text'), jmCounter = $('jm-counter');
+  let jmIdx = 0;
+  const openJourneyModal = (idx) => {
+    if (!jmModal || !data.journey?.length) return;
+    jmIdx = (idx + data.journey.length) % data.journey.length;
+    const item = data.journey[jmIdx];
+    if (jmImg) { jmImg.src = item.image || ''; jmImg.alt = item.title || 'Journey milestone'; }
+    if (jmYear) jmYear.textContent = item.year || '';
+    if (jmTitle) jmTitle.textContent = item.title || '';
+    if (jmText) jmText.textContent = item.text || '';
+    if (jmCounter) jmCounter.textContent = `${jmIdx + 1} / ${data.journey.length}`;
+    jmModal.classList.add('open');
+    jmModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+  const closeJourneyModal = () => {
+    if (!jmModal) return;
+    jmModal.classList.remove('open');
+    jmModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+  $('jm-close')?.addEventListener('click', closeJourneyModal);
+  $('jm-prev')?.addEventListener('click', () => openJourneyModal(jmIdx - 1));
+  $('jm-next')?.addEventListener('click', () => openJourneyModal(jmIdx + 1));
+  jmModal?.addEventListener('click', (e) => { if (e.target === jmModal) closeJourneyModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (!jmModal?.classList.contains('open')) return;
+    if (e.key === 'Escape') closeJourneyModal();
+    if (e.key === 'ArrowLeft') openJourneyModal(jmIdx - 1);
+    if (e.key === 'ArrowRight') openJourneyModal(jmIdx + 1);
+  });
+
   const journey = $('journey-timeline');
   if (journey && data.journey?.length) {
     journey.innerHTML = data.journey.map((x, idx) => `
-      <article class="journey-item scroll-item">
+      <article class="journey-item scroll-item" data-journey-idx="${idx}">
         <div class="journey-top-bar">
           <span class="journey-year">${esc(x.year)}</span>
           <span class="journey-step-num">STEP 0${idx + 1}</span>
@@ -296,6 +330,9 @@ function initPortfolioAdditions() {
           <div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>
         </div>
       </article>`).join('');
+    journey.querySelectorAll('.journey-item').forEach(el => {
+      el.addEventListener('click', () => openJourneyModal(Number(el.dataset.journeyIdx)));
+    });
   }
 
   // Interactive InfiniteMenu 3D Sphere for My Journey
@@ -342,10 +379,8 @@ function initPortfolioAdditions() {
       };
       btn.addEventListener('click', () => {
         if (imMoved) return;
-        const wasFlipped = btn.classList.contains('flipped');
-        tiles.forEach(other => { if (other.el !== btn) other.el.classList.remove('flipped'); });
-        btn.classList.toggle('flipped', !wasFlipped);
         focusTile(tile);
+        openJourneyModal(itemIdx);
       });
       tiles.push(tile);
     }
@@ -1074,7 +1109,7 @@ function initMobileNavAndBackToTop() {
     if (themeIcon) themeIcon.textContent = mode === 'dark' ? '☀️' : '🌙';
   };
   const savedTheme = localStorage.getItem('portfolio-theme');
-  applyTheme(savedTheme || (mqDark.matches ? 'dark' : 'light'));
+  applyTheme(savedTheme || 'light');
   mqDark.addEventListener?.('change', (e) => {
     if (!localStorage.getItem('portfolio-theme')) {
       applyTheme(e.matches ? 'dark' : 'light');

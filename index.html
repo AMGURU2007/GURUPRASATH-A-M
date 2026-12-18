@@ -19,7 +19,7 @@
   <meta property="og:description" content="Explore the portfolio of Guruprasath: projects, skills, photos, and a custom interactive anti-gravity particle experience.">
   <meta property="og:image" content="images/profile-cutout.png">
   <link rel="icon" type="image/png" href="favicon/favicon.png">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -373,10 +373,29 @@
 
   <button id="back-to-top" class="back-to-top-btn magnetic-element" aria-label="Back to top" type="button">&uarr;</button>
 
+  <div id="journey-modal" class="journey-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="jm-title">
+    <div class="journey-modal-card">
+      <button type="button" class="jm-close" id="jm-close" aria-label="Close journey story">&times;</button>
+      <div class="jm-media">
+        <img id="jm-img" src="" alt="" decoding="async">
+      </div>
+      <div class="jm-body">
+        <span class="jm-year" id="jm-year">2024</span>
+        <h3 class="jm-title" id="jm-title">Milestone</h3>
+        <p class="jm-text" id="jm-text"></p>
+        <div class="jm-nav">
+          <button type="button" class="jm-nav-btn" id="jm-prev" aria-label="Previous milestone">&larr; Prev</button>
+          <span class="jm-counter" id="jm-counter">1 / 1</span>
+          <button type="button" class="jm-nav-btn" id="jm-next" aria-label="Next milestone">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="custom-cursor-dot" id="cursor-dot"></div>
   <div class="custom-cursor-follower" id="cursor-follower"></div>
 
-  <script src="content.js?v=17" defer></script>
-  <script src="script.js?v=17" defer></script>
+  <script src="content.js?v=18" defer></script>
+  <script src="script.js?v=18" defer></script>
 </body>
 </html>
