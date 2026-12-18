@@ -973,7 +973,7 @@ function initSecurityLayer() {
     shield.id = 'security-privacy-shield';
     shield.className = 'security-privacy-shield';
     shield.setAttribute('aria-hidden', 'true');
-    shield.innerHTML = '<strong>Protected Portfolio View</strong><span>Screen capture, inspection, and unauthorized copying are restricted.</span>';
+    shield.innerHTML = '<strong>Protected Portfolio View</strong><span>Screen capture, visual search (Google Lens), AI scraping, and unauthorized copying are legally restricted.</span>';
     document.body.appendChild(shield);
   }
 
