@@ -7,7 +7,7 @@ window.PORTFOLIO_CONTENT = {
     { year: "2026", title: "Projects, Innovation & Leadership", text: "Hackathons, project work, presentations, certificates, and leadership milestones.", image: "images/event photos/WhatsApp Image 2026-07-01 at 12.57.10 PM.jpeg" },
     { year: "2026", title: "Joint Secretary - Dept. of Computer Science", text: "Honored to receive the Joint Secretary badge in the Department of Computer Science, leading student initiatives and technical events.", image: "images/event photos/joint-secretary-badge.jpg?v=11" },
     { year: "2026", title: "Department & Team Collaboration", text: "Collaborating with peers and faculty across department activities, academic milestones, and group initiatives.", image: "images/event photos/group-class.jpg" },
-    { year: "2026", title: "TEDx KGCAS", text: "Representing and participating at TEDx KGCAS, engaging with inspiring ideas, speakers, and the organizing team.", image: "images/event photos/tedx-solo.jpg" },
+    { year: "2026", title: "TEDx KGCAS", text: "Representing and participating at TEDx KGCAS, engaging with inspiring ideas, speakers, and the organizing team.", image: "images/event photos/tedx-solo.jpg?v=12" },
     { year: "2026", title: "Project & Technical Discussions", text: "Hands-on team discussions, problem-solving, and building technical solutions together in the lab.", image: "images/event photos/team-discussion.jpg" },
     { year: "2026", title: "Learning Honeybee Growth & Apiculture", text: "Field learning experience with KGCAS faculty and peers studying honeybee growth, hive management, and sustainable apiculture.", image: "images/event photos/honeybee-learning-group.jpg" }
   ],
