@@ -19,7 +19,7 @@
   <meta property="og:description" content="Explore the portfolio of Guruprasath: projects, skills, photos, and a custom interactive anti-gravity particle experience.">
   <meta property="og:image" content="images/profile-cutout.png">
   <link rel="icon" type="image/png" href="favicon/favicon.png">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -239,6 +239,22 @@
           <div class="title-underline"></div>
           <p class="section-description">A growing roadmap of learning, building, teamwork, and milestones.</p>
         </div>
+        <div class="journey-infinite-menu" id="journey-infinite-menu" aria-label="Interactive 3D Journey Menu">
+          <div class="im-stage" id="im-stage"></div>
+          <div class="im-overlay">
+            <div class="im-info">
+              <span class="im-year" id="im-year">2024</span>
+              <h3 class="im-title" id="im-title">Loading...</h3>
+              <p class="im-desc" id="im-desc"></p>
+            </div>
+            <div class="im-controls">
+              <button type="button" class="im-btn" id="im-prev" aria-label="Previous milestone">&larr;</button>
+              <span class="im-counter" id="im-counter">1 / 1</span>
+              <button type="button" class="im-btn" id="im-next" aria-label="Next milestone">&rarr;</button>
+            </div>
+          </div>
+          <div class="im-hint">Drag sphere to explore &bull; Click any tile to focus</div>
+        </div>
         <div class="journey-timeline" id="journey-timeline"></div>
       </section>
 
@@ -356,7 +372,7 @@
   <div class="custom-cursor-dot" id="cursor-dot"></div>
   <div class="custom-cursor-follower" id="cursor-follower"></div>
 
-  <script src="content.js?v=14" defer></script>
-  <script src="script.js?v=14" defer></script>
+  <script src="content.js?v=15" defer></script>
+  <script src="script.js?v=15" defer></script>
 </body>
 </html>

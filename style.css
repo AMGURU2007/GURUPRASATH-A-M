@@ -647,3 +647,200 @@ body.cursor-down .custom-cursor-follower {
   border-color: #7c3aed !important;
   background: rgba(124, 58, 237, 0.16) !important;
 }
+
+
+/* InfiniteMenu 3D Sphere for My Journey */
+.journey-infinite-menu {
+  position: relative;
+  width: 100%;
+  height: 580px;
+  margin-bottom: 2.5rem;
+  border-radius: 28px;
+  background: radial-gradient(circle at 50% 42%, #1e293b 0%, #090d16 70%, #03050a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 28px 70px rgba(3, 7, 18, 0.35);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  color: #ffffff;
+}
+
+.im-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+  cursor: grab;
+  overflow: hidden;
+}
+
+.im-stage.dragging {
+  cursor: grabbing;
+}
+
+.im-tile {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 116px;
+  height: 116px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #111827;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.im-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  pointer-events: none;
+}
+
+.im-tile.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45), 0 22px 50px rgba(0, 0, 0, 0.72);
+}
+
+.im-overlay {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.im-info {
+  max-width: 560px;
+  background: rgba(9, 13, 22, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  padding: 16px 20px;
+  pointer-events: auto;
+}
+
+.im-year {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #090d16;
+  background: #ffffff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.im-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+  line-height: 1.25;
+}
+
+.im-desc {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.im-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(9, 13, 22, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 6px 10px;
+  pointer-events: auto;
+}
+
+.im-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.im-btn:hover {
+  background: #ffffff;
+  color: #090d16;
+  transform: scale(1.06);
+}
+
+.im-counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.85);
+  min-width: 52px;
+  text-align: center;
+}
+
+.im-hint {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(9, 13, 22, 0.55);
+  backdrop-filter: blur(8px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+  z-index: 20;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .journey-infinite-menu {
+    height: 520px;
+    border-radius: 22px;
+  }
+  .im-tile {
+    width: 88px;
+    height: 88px;
+    border-radius: 16px;
+  }
+  .im-overlay {
+    flex-direction: column;
+    align-items: stretch;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    gap: 10px;
+  }
+  .im-controls {
+    align-self: center;
+  }
+}

@@ -298,6 +298,171 @@ function initPortfolioAdditions() {
       </article>`).join('');
   }
 
+  // Interactive InfiniteMenu 3D Sphere for My Journey
+  const imStage = $('im-stage');
+  const imYear = $('im-year'), imTitle = $('im-title'), imDesc = $('im-desc'), imCounter = $('im-counter');
+  const imPrev = $('im-prev'), imNext = $('im-next');
+  if (imStage && data.journey?.length) {
+    const items = data.journey;
+    const totalTiles = Math.max(27, items.length * 4); // Fibonacci sphere density
+    const tiles = [];
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+    for (let i = 0; i < totalTiles; i++) {
+      const y = 1 - (i / (totalTiles - 1)) * 2;
+      const rAtY = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = goldenAngle * i;
+      const itemIdx = i % items.length;
+      const item = items[itemIdx];
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'im-tile';
+      btn.setAttribute('aria-label', `${item.year}: ${item.title}`);
+      btn.innerHTML = `<img loading="lazy" src="${esc(item.image || '')}" alt="${esc(item.title)}">`;
+      imStage.appendChild(btn);
+
+      const tile = {
+        el: btn,
+        itemIdx,
+        bx: Math.cos(theta) * rAtY,
+        by: y,
+        bz: Math.sin(theta) * rAtY
+      };
+      btn.addEventListener('click', () => {
+        if (imMoved) return;
+        focusTile(tile);
+      });
+      tiles.push(tile);
+    }
+
+    let rotX = 0.12, rotY = 0;
+    let velX = 0, velY = 0.0028;
+    let targetRotX = null, targetRotY = null;
+    let isDragging = false, lastX = 0, lastY = 0, imMoved = false;
+    let activeItemIdx = -1;
+    let pauseUntil = 0;
+
+    function updateInfo(idx) {
+      if (idx === activeItemIdx) return;
+      activeItemIdx = idx;
+      const it = items[idx];
+      if (imYear) imYear.textContent = it.year;
+      if (imTitle) imTitle.textContent = it.title;
+      if (imDesc) imDesc.textContent = it.text;
+      if (imCounter) imCounter.textContent = `${idx + 1} / ${items.length}`;
+    }
+
+    function focusTile(tile) {
+      targetRotY = -Math.atan2(tile.bx, tile.bz);
+      targetRotX = Math.asin(Math.max(-0.92, Math.min(0.92, tile.by)));
+      velX = 0; velY = 0;
+      pauseUntil = performance.now() + 4500;
+    }
+
+    function stepMilestone(dir) {
+      const nextIdx = ((activeItemIdx < 0 ? 0 : activeItemIdx) + dir + items.length) % items.length;
+      const match = tiles.find(t => t.itemIdx === nextIdx);
+      if (match) focusTile(match);
+    }
+
+    imPrev?.addEventListener('click', () => stepMilestone(-1));
+    imNext?.addEventListener('click', () => stepMilestone(1));
+
+    imStage.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      imMoved = false;
+      targetRotX = null; targetRotY = null;
+      lastX = e.clientX; lastY = e.clientY;
+      imStage.classList.add('dragging');
+      pauseUntil = performance.now() + 4000;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) imMoved = true;
+      lastX = e.clientX; lastY = e.clientY;
+      velY = dx * 0.0055;
+      velX = dy * 0.0055;
+      rotY += velY;
+      rotX = Math.max(-1.05, Math.min(1.05, rotX + velX));
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      imStage.classList.remove('dragging');
+    });
+
+    function renderSphere() {
+      const radius = Math.min(imStage.clientWidth, imStage.clientHeight) * 0.42;
+      const now = performance.now();
+
+      if (targetRotX !== null && targetRotY !== null) {
+        let diffY = targetRotY - rotY;
+        while (diffY > Math.PI) diffY -= Math.PI * 2;
+        while (diffY < -Math.PI) diffY += Math.PI * 2;
+        rotY += diffY * 0.09;
+        rotX += (targetRotX - rotX) * 0.09;
+        if (Math.abs(diffY) < 0.005 && Math.abs(targetRotX - rotX) < 0.005) {
+          targetRotX = null; targetRotY = null;
+        }
+      } else if (!isDragging) {
+        velX *= 0.94;
+        velY *= 0.94;
+        if (now > pauseUntil && Math.abs(velY) < 0.0028) {
+          velY += (0.0028 - velY) * 0.04;
+        }
+        rotY += velY;
+        rotX = Math.max(-1.05, Math.min(1.05, rotX + velX));
+      }
+
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+      let frontTile = tiles[0];
+      let maxZ = -Infinity;
+
+      for (let i = 0; i < tiles.length; i++) {
+        const t = tiles[i];
+        const x1 = t.bx * cosY + t.bz * sinY;
+        const z1 = -t.bx * sinY + t.bz * cosY;
+        const y2 = t.by * cosX - z1 * sinX;
+        const z2 = t.by * sinX + z1 * cosX;
+
+        const depth = (z2 + 1) / 2; // 0 (back) -> 1 (front)
+        const scale = 0.48 + depth * 0.92;
+        const tx = x1 * radius * 1.18;
+        const ty = y2 * radius * 0.86;
+        const opacity = 0.22 + depth * 0.78;
+        const gray = depth > 0.78 ? 0 : Math.round((1 - depth) * 100);
+        const bright = 0.5 + depth * 0.55;
+
+        t.el.style.transform = `translate3d(-50%, -50%, 0) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        t.el.style.opacity = opacity.toFixed(2);
+        t.el.style.filter = `grayscale(${gray}%) brightness(${bright.toFixed(2)})`;
+        t.el.style.zIndex = Math.round(depth * 100);
+
+        if (z2 > maxZ) {
+          maxZ = z2;
+          frontTile = t;
+        }
+      }
+
+      for (let i = 0; i < tiles.length; i++) {
+        tiles[i].el.classList.toggle('active', tiles[i] === frontTile);
+      }
+      if (frontTile) updateInfo(frontTile.itemIdx);
+
+      requestAnimationFrame(renderSphere);
+    }
+
+    updateInfo(0);
+    requestAnimationFrame(renderSphere);
+  }
+
   const certStage = $('cert-stage'), certBadge = $('cert-category-badge'), certCounter = $('cert-counter');
   const certTitle = $('cert-panel-title'), certDesc = $('cert-panel-desc');
   const certInds = $('cert-indicators'), search = $('certificate-search'), filter = $('certificate-filter');
