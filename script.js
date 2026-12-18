@@ -78,18 +78,13 @@ const portfolioConfig = {
     "WhatsApp Image 2026-07-07 at 2.41.10 PM.jpeg",
     "group-class.jpg",
     "event-lab-1.jpg",
-    "event-lab-2.jpg",
     "event-lab-3.jpg",
     "event-lab-4.jpg",
     "event-lab-5.jpg",
-    "event-lab-6.jpg",
     "event-lab-7.jpg",
-    "event-lab-8.jpg",
     "tedx-solo.jpg",
     "tedx-group.jpg",
     "joint-secretary-badge.jpg",
-    "event-lab-9.jpg",
-    "event-lab-10.jpg",
     "team-discussion.jpg",
     "honeybee-learning-field.jpg",
     "honeybee-learning-group.jpg"
@@ -161,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>`).join('');
 
   $('projects-grid').innerHTML = portfolioConfig.projects.map(p => `
-    <article class="project-card glass-panel scroll-item">
+    <article class="project-card${p.video ? ' project-card-featured' : ''} glass-panel scroll-item">
       <div class="project-image-wrapper">
         ${p.video
           ? `<video src="${p.video}" poster="${p.image}" controls muted loop playsinline class="project-card-image" style="object-fit: cover; width: 100%; height: 100%;"></video>`
