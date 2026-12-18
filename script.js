@@ -734,6 +734,160 @@ function initPortfolioAdditions() {
           </div>
         </button>`;
     }).join('');
+
+    // Build Interactive BounceCards rows from all unique gallery photos
+    const bounceContainer = $('bounce-gallery-container');
+    if (bounceContainer) {
+      const uniqueItems = [...seen].map(p => ({ src: p, alt: extractDateLabel(p, p) }));
+      const PATTERN = [1, 0.5, -0.3, -1, 0.2, 0.75, -0.6, 0.35, -0.85, 0.1];
+      const stepSpring = (val, vel, target, stiffness, damping, dt) => {
+        const nextVel = vel + ((target - val) * stiffness - vel * damping) * dt;
+        return [val + nextVel * dt, nextVel];
+      };
+
+      const perRow = window.innerWidth <= 720 ? 3 : 6;
+      const rows = [];
+      for (let i = 0; i < uniqueItems.length; i += perRow) {
+        rows.push(uniqueItems.slice(i, i + perRow));
+      }
+
+      const mountBounceRow = (items, rowIdx) => {
+        const root = document.createElement('div');
+        root.className = 'bounce-cards';
+        bounceContainer.appendChild(root);
+
+        const cardSize = window.innerWidth <= 720 ? 128 : 190;
+        const spread = window.innerWidth <= 720 ? 96 : 128;
+        const rotation = 10;
+        const arc = 18;
+        const pushDistance = window.innerWidth <= 720 ? 52 : 95;
+        const hoverScale = 1.09;
+        const bounciness = 0.6;
+        const delay = 0.12 + rowIdx * 0.12;
+        const stagger = 0.06;
+
+        root.style.setProperty('--bounce-cards-size', `${cardSize}px`);
+        root.style.setProperty('--bounce-cards-border', '5px');
+        root.style.setProperty('--bounce-cards-border-color', '#ffffff');
+        root.style.setProperty('--bounce-cards-radius', '24px');
+
+        const middle = (items.length - 1) / 2;
+        const reach = Math.max(1, middle);
+        const slots = items.map((_, i) => {
+          const offset = i - middle;
+          return {
+            x: offset * spread,
+            y: arc * (offset / reach) ** 2,
+            rotate: rotation * PATTERN[i % PATTERN.length]
+          };
+        });
+
+        const els = items.map((item, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'bounce-cards__card';
+          btn.style.zIndex = String(i + 1);
+          btn.setAttribute('data-lightbox', item.src);
+          btn.setAttribute('data-caption', item.alt);
+          btn.setAttribute('aria-label', `Maximize photo (${item.alt})`);
+          btn.innerHTML = `<img loading="lazy" decoding="async" draggable="false" src="${esc(item.src)}" alt="Gallery photo (${esc(item.alt)})"><span class="bounce-cards__caption">${esc(item.alt)}</span>`;
+          root.appendChild(btn);
+          return btn;
+        });
+
+        const bodies = slots.map(s => ({
+          x: s.x, y: s.y, rotate: s.rotate, scale: 0,
+          vx: 0, vy: 0, vr: 0, vs: 0, born: 0
+        }));
+
+        let hovered = -1, elapsed = 0, lastLayer = -1, raf = 0, lastTime = performance.now();
+
+        const pick = (e) => {
+          const rect = root.getBoundingClientRect();
+          const px = e.clientX - rect.left - rect.width / 2;
+          const py = e.clientY - rect.top - rect.height / 2;
+          let best = -1, bestDist = Infinity;
+          slots.forEach((s, i) => {
+            const gap = Math.abs(px - s.x);
+            if (gap < bestDist) { bestDist = gap; best = i; }
+          });
+          if (best < 0) return -1;
+          const half = cardSize / 2;
+          if (Math.abs(py - slots[best].y) > half + 18 || bestDist > half + 18) return -1;
+          return best;
+        };
+
+        const frame = (now) => {
+          raf = 0;
+          const dt = Math.min(1 / 30, Math.max(1 / 240, (now - lastTime) / 1000));
+          lastTime = now;
+          elapsed += dt;
+
+          const popK = 170;
+          const popD = 2 * (1 - 0.85 * bounciness) * Math.sqrt(popK);
+          const moveK = 210;
+          const moveD = 2 * 0.72 * Math.sqrt(moveK);
+          const substeps = Math.ceil(dt / (1 / 240));
+          const h = dt / substeps;
+          let moving = 0;
+
+          for (let i = 0; i < slots.length; i++) {
+            const b = bodies[i];
+            const s = slots[i];
+            const appeared = elapsed >= delay + i * stagger;
+            let tx = s.x, ty = s.y, tr = s.rotate, ts = appeared ? 1 : 0;
+            if (hovered >= 0 && appeared) {
+              if (i === hovered) {
+                ty = s.y - cardSize * 0.06;
+                tr = 0;
+                ts = hoverScale;
+              } else {
+                tx = s.x + Math.sign(i - hovered) * pushDistance;
+              }
+            }
+            for (let k = 0; k < substeps; k++) {
+              [b.x, b.vx] = stepSpring(b.x, b.vx, tx, moveK, moveD, h);
+              [b.y, b.vy] = stepSpring(b.y, b.vy, ty, moveK, moveD, h);
+              [b.rotate, b.vr] = stepSpring(b.rotate, b.vr, tr, moveK, moveD, h);
+              [b.scale, b.vs] = stepSpring(b.scale, b.vs, ts, popK, popD, h);
+            }
+            moving += Math.abs(b.vx) + Math.abs(b.vy) + Math.abs(b.vr) + Math.abs(b.vs) * 100 + Math.abs(tx - b.x) + Math.abs(ty - b.y) + Math.abs(tr - b.rotate) + Math.abs(ts - b.scale) * 100 + (appeared ? 0 : 1);
+            els[i].style.transform = `translate(-50%, -50%) translate3d(${b.x.toFixed(2)}px, ${b.y.toFixed(2)}px, 0) rotate(${b.rotate.toFixed(3)}deg) scale(${Math.max(0, b.scale).toFixed(4)})`;
+          }
+
+          if (lastLayer !== hovered) {
+            lastLayer = hovered;
+            els.forEach((el, i) => {
+              el.style.zIndex = i === hovered ? String(slots.length + 1) : String(i + 1);
+              el.toggleAttribute('data-active', i === hovered);
+            });
+          }
+          if (moving > 0.03) raf = requestAnimationFrame(frame);
+        };
+
+        const wake = () => {
+          if (raf) return;
+          lastTime = performance.now();
+          raf = requestAnimationFrame(frame);
+        };
+
+        root.addEventListener('pointermove', (e) => {
+          const next = pick(e);
+          if (next !== hovered) { hovered = next; wake(); }
+        });
+        root.addEventListener('pointerleave', () => {
+          if (hovered !== -1) { hovered = -1; wake(); }
+        });
+        root.addEventListener('click', (e) => {
+          const idx = pick(e);
+          if (idx >= 0 && bodies[idx]) { bodies[idx].vs -= 2.2; wake(); }
+        });
+
+        wake();
+      };
+
+      rows.forEach((rowItems, idx) => mountBounceRow(rowItems, idx));
+    }
   }
 
   let modal = $('portfolio-lightbox');
