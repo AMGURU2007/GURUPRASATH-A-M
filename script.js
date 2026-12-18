@@ -304,7 +304,7 @@ function initPortfolioAdditions() {
   const imPrev = $('im-prev'), imNext = $('im-next');
   if (imStage && data.journey?.length) {
     const items = data.journey;
-    const totalTiles = Math.max(27, items.length * 4); // Fibonacci sphere density
+    const totalTiles = Math.max(20, items.length * 2); // Elaborate Fibonacci sphere density
     const tiles = [];
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
@@ -318,8 +318,19 @@ function initPortfolioAdditions() {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'im-tile';
-      btn.setAttribute('aria-label', `${item.year}: ${item.title}`);
-      btn.innerHTML = `<img loading="lazy" src="${esc(item.image || '')}" alt="${esc(item.title)}">`;
+      btn.setAttribute('aria-label', `${item.year}: ${item.title} — click to flip`);
+      btn.innerHTML = `
+        <div class="im-tile-inner">
+          <div class="im-face im-face-front">
+            <img loading="lazy" src="${esc(item.image || '')}" alt="${esc(item.title)}">
+            <span class="im-face-year-badge">${esc(item.year)}</span>
+          </div>
+          <div class="im-face im-face-back">
+            <span class="im-back-year">${esc(item.year)}</span>
+            <strong class="im-back-title">${esc(item.title)}</strong>
+            <span class="im-back-text">${esc(item.text)}</span>
+          </div>
+        </div>`;
       imStage.appendChild(btn);
 
       const tile = {
@@ -331,6 +342,9 @@ function initPortfolioAdditions() {
       };
       btn.addEventListener('click', () => {
         if (imMoved) return;
+        const wasFlipped = btn.classList.contains('flipped');
+        tiles.forEach(other => { if (other.el !== btn) other.el.classList.remove('flipped'); });
+        btn.classList.toggle('flipped', !wasFlipped);
         focusTile(tile);
       });
       tiles.push(tile);
@@ -397,7 +411,7 @@ function initPortfolioAdditions() {
     });
 
     function renderSphere() {
-      const radius = Math.min(imStage.clientWidth, imStage.clientHeight) * 0.42;
+      const radius = Math.min(imStage.clientWidth, imStage.clientHeight) * 0.48;
       const now = performance.now();
 
       if (targetRotX !== null && targetRotY !== null) {
@@ -433,9 +447,9 @@ function initPortfolioAdditions() {
         const z2 = t.by * sinX + z1 * cosX;
 
         const depth = (z2 + 1) / 2; // 0 (back) -> 1 (front)
-        const scale = 0.48 + depth * 0.92;
-        const tx = x1 * radius * 1.18;
-        const ty = y2 * radius * 0.86;
+        const scale = 0.54 + depth * 0.78;
+        const tx = x1 * radius * 1.32;
+        const ty = y2 * radius * 0.84;
         const opacity = 0.22 + depth * 0.78;
         const gray = depth > 0.78 ? 0 : Math.round((1 - depth) * 100);
         const bright = 0.5 + depth * 0.55;
@@ -897,6 +911,26 @@ function initMobileNavAndBackToTop() {
     }
   }, { passive: true });
   btt?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Auto Device Dark/Light Mode + Manual Theme Toggle
+  const themeBtn = $('theme-toggle'), themeIcon = $('theme-icon');
+  const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const applyTheme = (mode) => {
+    document.documentElement.setAttribute('data-theme', mode);
+    if (themeIcon) themeIcon.textContent = mode === 'dark' ? '☀️' : '🌙';
+  };
+  const savedTheme = localStorage.getItem('portfolio-theme');
+  applyTheme(savedTheme || (mqDark.matches ? 'dark' : 'light'));
+  mqDark.addEventListener?.('change', (e) => {
+    if (!localStorage.getItem('portfolio-theme')) {
+      applyTheme(e.matches ? 'dark' : 'light');
+    }
+  });
+  themeBtn?.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('portfolio-theme', next);
+    applyTheme(next);
+  });
 
   // Cursor click ripple burst & press state
   document.addEventListener('mousedown', (e) => {
