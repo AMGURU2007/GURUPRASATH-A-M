@@ -112,6 +112,12 @@ document.addEventListener('DOMContentLoaded', () => {
     contactBtns.insertAdjacentHTML('beforeend', `<a href="${url}" class="btn contact-btn magnetic-element" ${ext}><span style="display:inline-flex">${svgIcons[k] || ''}</span><span class="prox-word">${k[0].toUpperCase() + k.slice(1)}</span></a>`);
   });
 
+  const qrImg = $('contact-qr-img');
+  if (qrImg) {
+    const cardUrl = new URL('card.html', window.location.href).href;
+    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(cardUrl)}`;
+  }
+
   $('skills-grid').innerHTML = portfolioConfig.skills.map(g => `
     <div class="skills-category-card glass-panel accent-${g.accent} scroll-item">
       <h3 class="skills-category-title">${g.category}</h3>
