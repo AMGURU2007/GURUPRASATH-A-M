@@ -87,7 +87,8 @@ const portfolioConfig = {
     "joint-secretary-badge.jpg",
     "team-discussion.jpg",
     "honeybee-learning-field.jpg",
-    "honeybee-learning-group.jpg"
+    "honeybee-learning-group.jpg",
+    "peer-leader-class.jpg"
   ]
 };
 
@@ -732,8 +733,8 @@ function initPortfolioAdditions() {
   applyCertFilter();
   if (!cylRaf) cylRaf = requestAnimationFrame(tickCylinder);
 
-  const eventGrid = $('event-gallery-grid');
-  if (eventGrid) {
+  const bounceContainer = $('bounce-gallery-container');
+  if (bounceContainer) {
     const rawList = [...(data.events || []), ...(portfolioConfig.galleryPhotos || [])];
     const seen = new Set();
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -752,28 +753,18 @@ function initPortfolioAdditions() {
       return mYear ? mYear[1] : '2026';
     }
 
-    eventGrid.innerHTML = rawList.map((item) => {
+    const uniqueItems = [];
+    rawList.forEach((item) => {
       const rawPath = typeof item === 'string' ? item : item.image;
-      if (!rawPath) return '';
+      if (!rawPath) return;
       const fullPath = rawPath.includes('/') ? rawPath : `images/event photos/${rawPath}`;
-      if (seen.has(fullPath)) return '';
+      if (seen.has(fullPath)) return;
       seen.add(fullPath);
-
-      const dateLabel = extractDateLabel(item, fullPath);
-
-      return `
-        <button class="event-photo-card scroll-item visible" type="button" data-lightbox="${esc(fullPath)}" data-caption="${esc(dateLabel)}">
-          <img loading="lazy" decoding="async" draggable="false" src="${esc(fullPath)}" alt="Event photo (${esc(dateLabel)})" onerror="this.closest('.event-photo-card').style.display='none'">
-          <div class="event-photo-meta">
-            <small>${esc(dateLabel)}</small>
-          </div>
-        </button>`;
-    }).join('');
+      uniqueItems.push({ src: fullPath, alt: extractDateLabel(item, fullPath) });
+    });
 
     // Build Interactive BounceCards rows from all unique gallery photos
-    const bounceContainer = $('bounce-gallery-container');
-    if (bounceContainer) {
-      const uniqueItems = [...seen].map(p => ({ src: p, alt: extractDateLabel(p, p) }));
+    {
       const PATTERN = [1, 0.5, -0.3, -1, 0.2, 0.75, -0.6, 0.35, -0.85, 0.1];
       const stepSpring = (val, vel, target, stiffness, damping, dt) => {
         const nextVel = vel + ((target - val) * stiffness - vel * damping) * dt;
