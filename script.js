@@ -41,6 +41,25 @@ const portfolioConfig = {
     { category: "IoT & Automation", accent: "green", items: ["ESP32 Development", "Embedded C", "IoT Integration", "Automation Systems"] }
   ],
   projects: [
+    {
+      title: "AMG Terra Workspace",
+      badge: "Ongoing Project 2026",
+      description: "AMG Terra Workspace (Ongoing) — Built by A M. Guruprasath (AMG Tech), a 100% offline, local-first desktop and mobile productivity suite powered by voice automation and a local AI agent. It unites PDF/PPT editing, image processing, batch file compression, a voice-transcribing smart notebook, and instant LAN device pairing in one private workspace with zero cloud dependency.",
+      fullDescription: `<strong>Founder &amp; Lead Developer:</strong> A M. Guruprasath (AMG Group of Companies / AMG Tech)<br><br><strong>How It Started:</strong> The project began out of a practical everyday frustration: switching between multiple ad-filled websites just to convert a PDF, compress a document under a portal's 200 KB limit, remove an image background, or send a quick file from phone to PC. What started as a lightweight, voice-assisted desktop companion evolved into AMG Terra—a unified, offline-first command center designed so students and professionals can handle their daily workflow privately, instantly, and without relying on paid cloud APIs or external subscriptions.<br><br><strong>Key Features &amp; Modules:</strong><br>• <strong>Offline Document &amp; Media Studios:</strong> Dedicated PDF Studio (merge, split, convert, annotate), PPT Presentation Studio (with a mobile QR/PIN presenter remote), Image Studio (crop, Passport/ID presets, ONNX background removal, offline OCR), and a Universal Size Reducer with portal/email target caps (&lt; 200 KB, &lt; 10 MB).<br>• <strong>Local AI &amp; Voice Automation:</strong> Hands-free voice control powered by offline STT (Vosk / Faster-Whisper), Piper TTS, and quantized local SLMs (Gemma 4 / Qwen3) orchestrated through a local Model Context Protocol (MCP) tool bus—enabling Smart Voice Notebook transcription, auto-task extraction, and content-based file renaming.<br>• <strong>Zero-Internet LAN Device Bridge:</strong> Encrypted local WebSocket pairing between Windows and Android for drag-and-drop transfers, universal clipboard sync, compress-on-transfer, and remote screen-time controls.<br>• <strong>Minimalist Command Hub UI:</strong> Built with a high-contrast, dark/light adaptive interface featuring a Ctrl+K command bar, digital watch (12h/24h), and modular 2-pane studio views.`,
+      image: "new project/terra-2.jpg",
+      video: "new project/tearra.mp4",
+      gallery: [
+        "new project/terra-1.jpg",
+        "new project/terra-2.jpg",
+        "new project/terra-3.jpg",
+        "new project/terra-4.jpg",
+        "new project/terra-5.jpg",
+        "new project/terra-6.jpg"
+      ],
+      technologies: ["Python", "PySide6", "SQLite (WAL)", "ONNX Runtime", "Gemma 4 / Qwen3", "Vosk", "Faster-Whisper", "Piper TTS", "PyMuPDF", "OpenCV", "WebSockets", "Android Companion"],
+      github: "https://github.com/AMGURU2007",
+      demo: ""
+    },
     { title: "Intelligent Systems Integration", description: "An automated workflow pipeline analyzing system metrics locally to optimize software load distributions.", image: "images/projects/project-1.jpg", technologies: ["Python", "Machine Learning", "Automation"], github: "https://github.com/AMGURU2007", demo: "" },
     { title: "Interactive Client Portal", description: "A fast, modular web application dashboard written in vanilla JS focusing on minimal loading speeds and high accessibility.", image: "images/projects/project-2.jpg", technologies: ["JavaScript", "HTML5", "CSS3", "Git"], github: "https://github.com/AMGURU2007", demo: "" }
   ],
@@ -137,10 +156,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   $('projects-grid').innerHTML = portfolioConfig.projects.map(p => `
     <article class="project-card glass-panel scroll-item">
-      <div class="project-image-wrapper"><img src="${p.image}" alt="${p.title}" class="project-card-image" loading="lazy"></div>
+      <div class="project-image-wrapper">
+        ${p.video
+          ? `<video src="${p.video}" poster="${p.image}" controls muted loop playsinline class="project-card-image" style="object-fit: cover; width: 100%; height: 100%;"></video>`
+          : `<img src="${p.image}" alt="${p.title}" class="project-card-image" loading="lazy">`}
+      </div>
       <div class="project-info-wrapper">
+        ${p.badge ? `<span class="cred-badge" style="margin-bottom: 8px; display: inline-block;">${p.badge}</span>` : ''}
         <h3 class="project-card-title">${p.title}</h3>
         <p class="project-card-desc">${p.description}</p>
+        ${p.fullDescription ? `<details style="margin: 10px 0 14px; font-size: 0.88rem; line-height: 1.55;"><summary style="cursor: pointer; font-weight: 600; color: #2563eb;">Read Full Project Details</summary><div style="margin-top: 8px;">${p.fullDescription}</div></details>` : ''}
+        ${p.gallery ? `<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0;">${p.gallery.map(img => `<img src="${img}" alt="${p.title} preview" style="width: 100%; height: 72px; object-fit: cover; border-radius: 8px;" loading="lazy">`).join('')}</div>` : ''}
         <div class="project-tags-wrapper">${p.technologies.map(t => `<span class="project-tag prox-word">${t}</span>`).join('')}</div>
         <div class="project-links-wrapper">
           <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="btn project-link-btn">GitHub</a>
