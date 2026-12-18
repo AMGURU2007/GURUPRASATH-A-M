@@ -8,7 +8,7 @@ const portfolioConfig = {
     "IoT & Embedded Systems Designer | Building Smart Solutions."
   ],
   heroPhotos: [
-    "images/profile-cutout-hero.png?v=23",
+    "images/profile-cutout-hero.png?v=24",
     "images/profile-cutout.png",
     "images/profile-cutout-1.png",
     "images/profile-cutout-2.png",
@@ -230,15 +230,21 @@ function initHeroPhotoSwitcher() {
   const img = $('profile-img'), photos = portfolioConfig.heroPhotos;
   if (!img || !photos || photos.length <= 1) return;
   let idx = 0;
-  setInterval(() => {
-    img.classList.add('photo-switch-out');
+  // Real half-body portrait (index 0) displays 10x longer (50s vs 5s)
+  const scheduleNext = () => {
+    const delay = idx === 0 ? 50000 : 5000;
     setTimeout(() => {
-      idx = (idx + 1) % photos.length;
-      img.src = photos[idx];
-      img.onload = () => img.classList.remove('photo-switch-out');
-      setTimeout(() => img.classList.remove('photo-switch-out'), 120);
-    }, 420);
-  }, 5500);
+      img.classList.add('photo-switch-out');
+      setTimeout(() => {
+        idx = (idx + 1) % photos.length;
+        img.src = photos[idx];
+        img.onload = () => img.classList.remove('photo-switch-out');
+        setTimeout(() => img.classList.remove('photo-switch-out'), 120);
+        scheduleNext();
+      }, 420);
+    }, delay);
+  };
+  scheduleNext();
 }
 
 function initQuoteCarousel() {
