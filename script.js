@@ -65,7 +65,9 @@ const portfolioConfig = {
     "joint-secretary-badge.jpg",
     "event-lab-9.jpg",
     "event-lab-10.jpg",
-    "team-discussion.jpg"
+    "team-discussion.jpg",
+    "honeybee-learning-field.jpg",
+    "honeybee-learning-group.jpg"
   ]
 };
 
