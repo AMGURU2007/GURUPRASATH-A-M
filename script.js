@@ -61,7 +61,13 @@ const portfolioConfig = {
       demo: ""
     },
     { title: "Intelligent Systems Integration", description: "An automated workflow pipeline analyzing system metrics locally to optimize software load distributions.", image: "images/projects/project-1.jpg", technologies: ["Python", "Machine Learning", "Automation"], github: "https://github.com/AMGURU2007", demo: "" },
-    { title: "Interactive Client Portal", description: "A fast, modular web application dashboard written in vanilla JS focusing on minimal loading speeds and high accessibility.", image: "images/projects/project-2.jpg", technologies: ["JavaScript", "HTML5", "CSS3", "Git"], github: "https://github.com/AMGURU2007", demo: "" }
+    { title: "Interactive Client Portal", description: "A fast, modular web application dashboard written in vanilla JS focusing on minimal loading speeds and high accessibility.", image: "images/projects/project-2.jpg", technologies: ["JavaScript", "HTML5", "CSS3", "Git"], github: "https://github.com/AMGURU2007", demo: "" },
+    { title: "india_navigator_lite", description: "Lightweight navigation and utility web application built with JavaScript.", image: "images/projects/project-1.jpg", technologies: ["JavaScript", "HTML5", "CSS3"], github: "https://github.com/AMGURU2007/india_navigator_lite", demo: "" },
+    { title: "digitomize", description: "Open-source developer platform & coding contest tracker built with JavaScript.", image: "images/projects/project-2.jpg", technologies: ["JavaScript", "Web Development"], github: "https://github.com/AMGURU2007/digitomize", demo: "" },
+    { title: "budibase", description: "Low-code platform for building internal tools and workflows with TypeScript.", image: "images/projects/project-1.jpg", technologies: ["TypeScript", "Low-Code"], github: "https://github.com/AMGURU2007/budibase", demo: "" },
+    { title: "giskard-oss", description: "Open-source testing and quality assurance framework for AI and ML models in Python.", image: "images/projects/project-2.jpg", technologies: ["Python", "AI / ML", "Testing"], github: "https://github.com/AMGURU2007/giskard-oss", demo: "" },
+    { title: "CyberScan", description: "Python-based cybersecurity and network scanning utility.", image: "images/projects/project-1.jpg", technologies: ["Python", "Cybersecurity"], github: "https://github.com/AMGURU2007/CyberScan", demo: "" },
+    { title: "mongoose", description: "Embedded networking library and web server implementation in C.", image: "images/projects/project-2.jpg", technologies: ["C", "Embedded Systems", "Networking"], github: "https://github.com/AMGURU2007/mongoose", demo: "" }
   ],
   galleryPhotos: [
     "20260130_23305PMByGPSMapCamera.jpg",

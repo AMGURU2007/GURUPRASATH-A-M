@@ -1,10 +1,10 @@
 // Update these arrays to maintain your portfolio. Keep image paths relative to index.html.
 window.PORTFOLIO_CONTENT = {
   journey: [
-    { year: "2022", title: "The beginning", text: "Add your early interests, school milestones, and the moment you became curious about technology.", image: "images/school logos/all .png" },
-    { year: "2024", title: "Learning by doing", text: "Add the courses, early projects, events, and skills you developed during this year.", image: "images/event photos/IMG-20241228-WA0012.jpg" },
-    { year: "2025", title: "Building confidence", text: "Add your academic milestones, technical learning, teamwork, and achievements from this year.", image: "images/event photos/20260130_23305PMByGPSMapCamera.jpg" },
-    { year: "2026", title: "Projects, innovation & leadership", text: "Add your hackathons, project work, presentations, certificates, and current goals. Replace any placeholder details with verified dates and achievements.", image: "images/event photos/WhatsApp Image 2026-07-01 at 12.57.10 PM.jpeg" },
+    { year: "2024", title: "Competitions & Early Milestones", text: "Started my journey in 2024 by participating in technical competitions, building foundational skills, and learning by doing.", image: "images/event photos/IMG-20241228-WA0012.jpg" },
+    { year: "2025", title: "School Logo Design & Creative Milestones", text: "Created the logo for my school in 2025 and continued growing through creative and technical projects.", image: "images/school logos/all .png" },
+    { year: "2025", title: "Building Confidence", text: "Academic milestones, technical learning, teamwork, and achievements throughout 2025.", image: "images/event photos/20260130_23305PMByGPSMapCamera.jpg" },
+    { year: "2026", title: "Projects, Innovation & Leadership", text: "Hackathons, project work, presentations, certificates, and leadership milestones.", image: "images/event photos/WhatsApp Image 2026-07-01 at 12.57.10 PM.jpeg" },
     { year: "2026", title: "Joint Secretary - Dept. of Computer Science", text: "Honored to receive the Joint Secretary badge in the Department of Computer Science, leading student initiatives and technical events.", image: "images/event photos/joint-secretary-badge.jpg" },
     { year: "2026", title: "Department & Team Collaboration", text: "Collaborating with peers and faculty across department activities, academic milestones, and group initiatives.", image: "images/event photos/group-class.jpg" },
     { year: "2026", title: "TEDx KGCAS", text: "Representing and participating at TEDx KGCAS, engaging with inspiring ideas, speakers, and the organizing team.", image: "images/event photos/tedx-solo.jpg" },
