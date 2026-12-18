@@ -50,7 +50,22 @@ const portfolioConfig = {
     "WhatsApp Image 2026-07-01 at 12.57.10 PM.jpeg",
     "WhatsApp Image 2026-07-01 at 2.49.50 PM.jpeg",
     "WhatsApp Image 2026-07-01 at 4.36.03 PM.jpeg",
-    "WhatsApp Image 2026-07-07 at 2.41.10 PM.jpeg"
+    "WhatsApp Image 2026-07-07 at 2.41.10 PM.jpeg",
+    "group-class.jpg",
+    "event-lab-1.jpg",
+    "event-lab-2.jpg",
+    "event-lab-3.jpg",
+    "event-lab-4.jpg",
+    "event-lab-5.jpg",
+    "event-lab-6.jpg",
+    "event-lab-7.jpg",
+    "event-lab-8.jpg",
+    "tedx-solo.jpg",
+    "tedx-group.jpg",
+    "joint-secretary-badge.jpg",
+    "event-lab-9.jpg",
+    "event-lab-10.jpg",
+    "team-discussion.jpg"
   ]
 };
 
