@@ -112,10 +112,21 @@ document.addEventListener('DOMContentLoaded', () => {
     contactBtns.insertAdjacentHTML('beforeend', `<a href="${url}" class="btn contact-btn magnetic-element" ${ext}><span style="display:inline-flex">${svgIcons[k] || ''}</span><span class="prox-word">${k[0].toUpperCase() + k.slice(1)}</span></a>`);
   });
 
-  const qrImg = $('contact-qr-img');
-  if (qrImg) {
+  const qrContainer = $('contact-qr-code');
+  if (qrContainer) {
     const cardUrl = new URL('card.html', window.location.href).href;
-    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(cardUrl)}`;
+    if (typeof QRCode !== 'undefined') {
+      new QRCode(qrContainer, {
+        text: cardUrl,
+        width: 144,
+        height: 144,
+        colorDark: '#0f172a',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } else {
+      qrContainer.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=144x144&data=${encodeURIComponent(cardUrl)}" alt="QR Code for Digital Visiting Card" width="144" height="144">`;
+    }
   }
 
   $('skills-grid').innerHTML = portfolioConfig.skills.map(g => `
