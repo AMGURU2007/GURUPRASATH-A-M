@@ -447,7 +447,15 @@ function initPortfolioAdditions() {
       imStage.classList.remove('dragging');
     });
 
+    let isSphereVisible = true;
+    const sphereObs = new IntersectionObserver((entries) => {
+      isSphereVisible = entries[0]?.isIntersecting ?? true;
+    }, { threshold: 0.01 });
+    sphereObs.observe(imStage);
+
     function renderSphere() {
+      requestAnimationFrame(renderSphere);
+      if (!isSphereVisible && !isDragging) return;
       const radius = Math.min(imStage.clientWidth, imStage.clientHeight) * 0.48;
       const now = performance.now();
 
@@ -506,8 +514,6 @@ function initPortfolioAdditions() {
         tiles[i].el.classList.toggle('active', tiles[i] === frontTile);
       }
       if (frontTile) updateInfo(frontTile.itemIdx);
-
-      requestAnimationFrame(renderSphere);
     }
 
     updateInfo(0);
