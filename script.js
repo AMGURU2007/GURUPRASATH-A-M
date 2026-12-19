@@ -336,11 +336,34 @@ function initPortfolioAdditions() {
     });
   }
 
-  // Interactive InfiniteMenu 3D Sphere for My Journey
+  // Mobile-Only Journey Workspace (fast, thumb-friendly cards on <= 768px)
+  const jmw = $('journey-mobile-workspace');
+  if (jmw && data.journey?.length) {
+    jmw.innerHTML = data.journey.map((x, idx) => `
+      <button type="button" class="jmw-card" data-journey-idx="${idx}" aria-label="${esc(x.year)}: ${esc(x.title)}">
+        <div class="jmw-thumb">
+          ${x.image ? `<img loading="lazy" decoding="async" src="${esc(x.image)}" alt="${esc(x.title)}">` : ''}
+        </div>
+        <div class="jmw-content">
+          <div class="jmw-meta">
+            <span class="jmw-year">${esc(x.year)}</span>
+            <span class="jmw-step">STEP 0${idx + 1}</span>
+          </div>
+          <h3 class="jmw-title">${esc(x.title)}</h3>
+          <p class="jmw-text">${esc(x.text)}</p>
+          <span class="jmw-cta">Tap to view full story &rarr;</span>
+        </div>
+      </button>`).join('');
+    jmw.querySelectorAll('.jmw-card').forEach(btn => {
+      btn.addEventListener('click', () => openJourneyModal(Number(btn.dataset.journeyIdx)));
+    });
+  }
+
+  // Interactive InfiniteMenu 3D Sphere for My Journey (desktop/tablet > 768px only)
   const imStage = $('im-stage');
   const imYear = $('im-year'), imTitle = $('im-title'), imDesc = $('im-desc'), imCounter = $('im-counter');
   const imPrev = $('im-prev'), imNext = $('im-next');
-  if (imStage && data.journey?.length) {
+  if (imStage && data.journey?.length && window.innerWidth > 768) {
     const items = data.journey;
     const totalTiles = Math.max(20, items.length * 2); // Elaborate Fibonacci sphere density
     const tiles = [];
